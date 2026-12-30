@@ -1,0 +1,170 @@
+# Changelog
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [3.2.0] - 2026-12-27
+
+First release since 3.1.0 (July 2019). It includes everything merged to `master` in the
+meantime and a tooling overhaul; there are no breaking API changes.
+
+### Added
+
+- CI: GitHub Actions builds, vets, tests and gofmt-checks every push and pull request on
+  Linux, macOS and Windows, on the minimum supported Go and the latest release, and
+  smoke-tests every example under tmux [#345]
+- `scripts/smoke.sh` (`make smoke`): runs each example headlessly, checks that it rendered,
+  quits it with `q` and checks the exit status [#345]
+- `Sparkline.MaxHeight` caps the height of a sparkline's bars [#327]
+- Contributing guide, issue and pull request templates, security policy and code of
+  conduct [#345]
+- Guide for driving the examples from [Rex](docs/developing-with-rex.md) [#345]
+
+### Changed
+
+- Minimum Go version is now 1.19, the version shipped by Debian oldstable (was 1.15) [#345]
+- Dependencies updated: `go-runewidth` v0.0.15, `go-wordwrap` v1.0.1, `termbox-go` v1.1.1,
+  `uniseg` v0.4.4 [#327]
+- Source tree moved from the `v3/` subdirectory to the repository root; the import path is
+  unchanged [#288]
+- README rewritten: badges, current requirements and release model, pkg.go.dev link [#345]
+
+### Fixed
+
+- `BarChart` no longer draws incorrectly when a value is negative [#337]
+- Malformed build constraint in the `tree` example; all build tags now carry a `//go:build`
+  line [#345]
+
+### Removed
+
+- `_scripts/copyright_header.py`, which targeted directories that no longer exist [#345]
+
+## [3.1.0] - 2019-07-15
+
+### Added
+
+- Added Tree widget [#237]
+
+## [3.0.0] - 2019-03-07
+
+### Changed
+
+- Added sync.Locker interface to Drawable interface
+
+## 2019-03-01
+
+### Changed
+
+- Change scroll method names in List widget
+
+### Fixed
+
+- Fix List widget scrolling
+
+## 2019-02-28
+
+### Added
+
+- Add `ColumnResizer` to table which allows for custom column sizing
+- Add widget padding
+
+### Changed
+
+- Change various widget field names
+- s/`TextParse`/`ParseStyles`
+- Remove `AddColorMap` in place of modifying `StyleParserColorMap` directly
+
+## 2019-01-31
+
+### Added
+
+- Add more scrolling options to List
+
+### Changed
+
+- Make list scroll automatically
+
+### Added
+
+## 2019-01-26
+
+### Added
+
+- Add scrolling to List widget
+- Add WrapText option to Paragraph
+  - controls if text should wrap automatically
+
+## 2019-01-24
+
+### Added
+
+- Add image widget [#126]
+
+### Changed
+
+- Change LineChart to Plot
+  - Added ScatterPlot mode which plots points instead of lines between points
+
+## 2019-01-23
+
+### Added
+
+- Add `Canvas` which allows for drawing braille lines to a `Buffer`
+
+### Changed
+
+- Set `termbox-go` backend to 256 colors by default
+- Moved widgets to `github.com/gizak/termui/widgets`
+- Rewrote widgets (check examples and code)
+- Rewrote grid
+  - grids are instantiated locally instead of through `termui.Body`
+  - grids can be nested
+  - change grid layout mechanism
+    - columns and rows can be arbitrarily nested
+    - column and row size is now specified as a ratio of the available space
+- `Cell`s now contain a `Style` which holds a `Fg`, `Bg`, and `Modifier`
+- Change `Bufferer` interface to `Drawable`
+  - Add `GetRect` and `SetRect` methods to control widget sizing
+  - Change `Buffer` method to `Draw`
+    - `Draw` takes a `Buffer` and draws to it instead of returning a new `Buffer`
+- Refactor `Theme`
+  - `Theme` is now a large struct which holds the default `Styles` of everything
+- Combine `TermWidth` and `TermHeight` functions into `TerminalDimensions`
+- Rework `Block`
+- Rework `Buffer` methods
+- Decremente color numbers by 1 to match xterm colors
+- Change text parsing
+  - change style items from `fg-color` to `fg:color`
+  - adde mod item like `mod:reverse`
+
+## 2018-11-29
+
+### Changed
+
+- Move Tabpane from termui/extra to termui and rename it to TabPane
+- Rename PollEvent to PollEvents
+
+## 2018-11-28
+
+### Changed
+
+- Migrate from Dep to vgo
+- Overhaul the event system
+  - check the wiki/examples for details
+- Rename Par widget to Paragraph
+- Rename MBarChart widget to StackedBarChart
+
+[#237]: https://github.com/gizak/termui/pull/237
+[#126]: https://github.com/gizak/termui/pull/126
+
+[Unreleased]: https://github.com/gizak/termui/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/gizak/termui/compare/v3.1.0...v3.2.0
+[3.1.0]: https://github.com/gizak/termui/compare/v3.0.0...v3.1.0
+[3.0.0]: https://github.com/gizak/termui/compare/v2.3.0...v3.0.0
+[#345]: https://github.com/gizak/termui/pull/345
+[#337]: https://github.com/gizak/termui/pull/337
+[#327]: https://github.com/gizak/termui/pull/327
+[#288]: https://github.com/gizak/termui/pull/288
